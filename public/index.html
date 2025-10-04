@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Hello Tushar </h1>
+    <input type="text" id="text" placeholder="Enter the meesage"/>
+    <button  id="btn"> Send  </button>
+
+   <div id="user">
+
+
+   </div>
+
+
+
+    <script src="/socket.io/socket.io.js"> </script>
+    <script>
+    const socket=io();
+   const btn=document.getElementById("btn");
+   const text=document.getElementById("text");
+   const alluser=document.getElementById("user");
+
+    socket.on("all",(message)=>{
+    const p=document.createElement("p");
+    p.innerText=message;
+    alluser.appendChild(p);
+   });
+    btn.addEventListener("click",greet);
+
+
+    function greet()
+    {   
+    const msg=text.value;
+    console.log(msg);
+    socket.emit("Tushar",msg);
+
+    }
+
+    </script>
+</body>
+</html>
